@@ -1,4 +1,4 @@
-namespace core;
+namespace video_mpegts_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace video_mpegts;
 
 import std;
-import .internal.core;
+import .internal.video_mpegts_core;
 
 struct TsParseResult {
     ok:           bool = false,
@@ -18,7 +18,7 @@ fn mpegts_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn build_ts_fixture(packets: i64, pid: i64, bad_sync: bool, trunc: bool) -> u8[>..] {
-    return core::build_ts(packets, pid, bad_sync, trunc);
+    return video_mpegts_core::build_ts(packets, pid, bad_sync, trunc);
 }
 
 fn parse_packets(data: const u8[:]) -> TsParseResult {
@@ -33,7 +33,7 @@ fn parse_packets(data: const u8[:]) -> TsParseResult {
             return TsParseResult { ok: false, rc: 2, .. };
         }
         if i == 0 {
-            first_pid = core::extract_pid(data, off);
+            first_pid = video_mpegts_core::extract_pid(data, off);
         }
     }
     return TsParseResult { ok: true, rc: 0, packet_count: cnt, first_pid: first_pid };
