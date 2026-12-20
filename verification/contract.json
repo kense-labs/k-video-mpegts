@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K MPEG-TS 188 字节传输流分组解析器，逐包核对 0x47 同步字节、提取 13 位 PID 并拒绝截断尾包。",
+  "domain": "同步字节、包数量(0..3)与尾包截断共 24 组 MPEG-TS 验证。",
+  "mutant": [
+    "    if data.len == 0 || (data.len % 188) != 0 {",
+    "    if data.len == 0 {"
+  ]
+}
